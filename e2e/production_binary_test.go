@@ -30,12 +30,12 @@ import (
 func TestProductionBinary_EstateMuseTrialPath(t *testing.T) {
 	soyaRoot := findSoyaOSRoot(t)
 	testRoot := t.TempDir()
-	bin := filepath.Join(testRoot, "soyaos")
+	bin := filepath.Join(testRoot, "soya")
 	// Cold toolchain builds on a loaded machine need a separate budget.
 	// This does not relax the real 5-minute workbook generation assertion.
 	// The E2E module may run with GOWORK=off; the sibling binary deliberately
 	// builds its real multi-module workspace, independent of the parent's env.
-	runCommandWithTimeout(t, 10*time.Minute, soyaRoot, []string{"GOWORK=" + filepath.Join(soyaRoot, "go.work")}, "go", "build", "-p", "1", "-o", bin, "./cmd/soyaos")
+	runCommandWithTimeout(t, 10*time.Minute, soyaRoot, []string{"GOWORK=" + filepath.Join(soyaRoot, "go.work")}, "go", "build", "-p", "1", "-o", bin, "./cmd/soyaos/soya")
 
 	packCopy := filepath.Join(testRoot, "estate-muse-pack")
 	copyPackTree(t, packDir(t), packCopy)
@@ -310,7 +310,7 @@ func (p *runningSoyaOS) stop(t *testing.T) {
 	select {
 	case err := <-p.done:
 		if err != nil {
-			t.Logf("soyaos stopped with %v; logs:\n%s", err, p.logs.String())
+			t.Logf("soya stopped with %v; logs:\n%s", err, p.logs.String())
 		}
 	case <-time.After(5 * time.Second):
 		_ = p.cmd.Process.Kill()
@@ -325,7 +325,7 @@ func waitForHealth(t *testing.T, url string, process *runningSoyaOS) {
 	for time.Now().Before(deadline) {
 		select {
 		case err := <-process.done:
-			t.Fatalf("soyaos exited before health check: %v\n%s", err, process.logs.String())
+			t.Fatalf("soya exited before health check: %v\n%s", err, process.logs.String())
 		default:
 		}
 		resp, err := http.Get(url)
@@ -337,7 +337,7 @@ func waitForHealth(t *testing.T, url string, process *runningSoyaOS) {
 		}
 		time.Sleep(50 * time.Millisecond)
 	}
-	t.Fatalf("soyaos health timed out: %s\n%s", url, process.logs.String())
+	t.Fatalf("soya health timed out: %s\n%s", url, process.logs.String())
 }
 
 func postProductionAction(t *testing.T, gatewayAddr, action, callerTitle string) (int, string) {
@@ -403,7 +403,7 @@ func findSoyaOSRoot(t *testing.T) string {
 			return candidate
 		}
 	}
-	t.Fatal("cannot locate sibling SoyaOS checkout (expected ../soyaos or ../../soyaos)")
+	t.Fatal("cannot locate sibling SoyaOS checkout (expected ../soya or ../../soya)")
 	return ""
 }
 

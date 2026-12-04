@@ -33,7 +33,7 @@ import (
 )
 
 // openKV opens a real bbolt-backed state store under dir, exactly the way
-// cmd/soyaos wires it (store.Open → state.NewBoltStore).
+// cmd/soyaos/soya wires it (store.Open → state.NewBoltStore).
 func openKV(t *testing.T, dir string) (state.Store, func()) {
 	t.Helper()
 	s, err := store.Open(dir)
@@ -256,7 +256,7 @@ func TestKV_DeleteAndMissingDeleteNoop(t *testing.T) {
 
 // TestKV_PersistenceAcrossReopen is the process-restart path: close the
 // bbolt store, reopen the same data dir, and require value + version to
-// survive — the workbook must outlive a `soyaos start` restart.
+// survive — the workbook must outlive a `soya start` restart.
 func TestKV_PersistenceAcrossReopen(t *testing.T) {
 	dir := t.TempDir()
 	ctx := context.Background()

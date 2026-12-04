@@ -162,7 +162,7 @@ func startHarness(t *testing.T, reviewVerdicts ...string) *harness {
 	t.Setenv(llmcall.EnvBaseURL, upstream.URL)
 	t.Setenv(llmcall.EnvModel, mockModel)
 
-	// --- real persistence + auth (the cmd/soyaos wiring) -----------------
+	// --- real persistence + auth (the cmd/soyaos/soya wiring) -----------------
 	soyaStore, err := store.Open(dataDir)
 	if err != nil {
 		t.Fatalf("store.Open: %v", err)

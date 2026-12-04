@@ -64,7 +64,7 @@ their automatic runtime orchestration is not complete. See
 ## Prerequisites
 
 - Go 1.23.x to build the sibling SoyaOS checkout;
-- a current `soyaos` binary built from
+- a current `soya` binary built from
   [soyaos/soyaos](https://github.com/soyaos/soyaos);
 - an OpenAI-compatible model endpoint and API key;
 - this repository next to the SoyaOS repository when running E2E tests:
@@ -87,7 +87,7 @@ export SOYA_MODEL_API_KEY='replace-with-your-key'
 export SOYA_MODEL_BASE_URL='https://api.openai.com/v1'
 export SOYA_MODEL_DEFAULT='gpt-4o'
 
-soyaos start \
+soya start \
   --listen 127.0.0.1:7474 \
   --rpc 127.0.0.1:7475 \
   --data-dir "$PWD/.soyaos-data"
@@ -101,9 +101,9 @@ key like a password and never commit it.
 Open terminal B in this repository:
 
 ```bash
-soyaos pack validate .
-soyaos agent build .
-soyaos agent deploy \
+soya pack validate .
+soya agent build .
+soya agent deploy \
   ./dist/estate-muse-0.1.0-alpha.0.spk \
   --rpc http://127.0.0.1:7475
 ```
@@ -113,7 +113,7 @@ soyaos agent deploy \
 ```bash
 mkdir -p ./dist/trial
 
-time soyaos agent invoke estate-muse \
+time soya agent invoke estate-muse \
   '面向首次购房家庭，制作杭州二手房小红书看房检查选题500条；没有提供市场证据，不编造售价、成交、政策、案例或收益承诺。' \
   --listen http://127.0.0.1:7474 \
   --key sk-soya-dev-local \
@@ -161,7 +161,7 @@ script. Each action manifest has a 60-second budget.
 ### 5. Verify restart persistence manually
 
 1. Stop terminal A with `Ctrl+C`.
-2. Run the exact same `soyaos start` command with the same `--data-dir`.
+2. Run the exact same `soya start` command with the same `--data-dir`.
 3. Do **not** rebuild, redeploy, or regenerate the Excel workbook.
 4. Repeat the row-17 `curl` command.
 5. Confirm the action still uses row 17's original topic.
